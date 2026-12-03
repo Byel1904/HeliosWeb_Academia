@@ -1,10 +1,10 @@
  <div align="center">
 
-<img src="https://raw.githubusercontent.com/Byel1904/HeliosWeb_Academia/main/img/LogoHelios.png"
+<img src="https://raw.githubusercontent.com/Byel1904/HeliosWeb_Academia/main/img/LogoMaster.png"
          width="220"
-         alt="Helios">
+         alt="Master">
 <h1 alien="center">
-   H E L I O S
+   M A S T E R
 </h1>
 
 
