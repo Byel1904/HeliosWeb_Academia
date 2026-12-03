@@ -20,7 +20,7 @@
 
 ---
 
-## ☀️ Sobre a Helios
+## Sobre a Master
 
 A **Helios** é uma plataforma web desenvolvida para representar uma academia moderna, combinando tecnologia, funcionalidade e uma experiência digital intuitiva.
 
@@ -28,7 +28,7 @@ O projeto apresenta uma proposta de ambiente fitness digital, com áreas destina
 
 Com uma identidade visual própria, a Helios busca unir design, praticidade e inovação em uma única plataforma.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 ### 🏋️ Área do Aluno
 - Sistema de acesso por login.
@@ -57,7 +57,7 @@ Com uma identidade visual própria, a Helios busca unir design, praticidade e in
 
 **Página Inicial**
 
-<img src="CAMINHO-DO-PRINT-INICIAL.png" width="90%" alt="Página inicial da Helios">
+<img src="CAMINHO-DO-PRINT-INICIAL.png" width="90%" alt="Página inicial da Master">
 
 **Área do Aluno**
 
@@ -115,7 +115,7 @@ Desenvolvimento e criação da plataforma Helios.
 
 <div align="center">
 
-# HELIOS ☀️
+# MASTER 💪
 
 **Seu próximo nível começa aqui.**
 
