@@ -1,8 +1,8 @@
 :root {
-  --amber: #ffb400;
-  --orange: #f5a623;
+  --amber: #0044ff;
+  --orange: #2343f5;
   --card: #0e1c2b;
-  --white: #ffffff;
+  --white: #fafafa;
   --font-title: "Oswald", sans-serif;
   --font-text: "Marcellus", serif;
 }
@@ -470,7 +470,7 @@ body {
 .payment-header input[type="radio"] {
   width: 16px;
   height: 16px;
-  accent-color: #ffb400;
+  accent-color: #0044ff;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -586,7 +586,7 @@ body {
   margin-top: 10px;
   border: none;
   border-radius: 999px;
-  background: #ffb400;
+  background: #0044ff;
   color: #111;
   font-size: 13px;
   font-weight: 700;
