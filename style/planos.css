@@ -102,7 +102,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 28px 4% 50px;
+  padding: 70px 4% 50px;
 }
 
 .plans {
@@ -125,7 +125,6 @@ body {
   border-radius: 8px;
 }
 
-/* TÍTULOS */
 
 .plan-card h2 {
   display: flex;
@@ -149,16 +148,26 @@ body {
 }
 
 .plan-black {
-  background: var(--amber);
-  border-color: var(--amber);
+  background: #ffffff;
+  border-color:#ffffff ;
   color: #080808;
 }
 
-.plan-black h2 span {
+.plan-black h2 span,
+.plan-black h2 strong {
   color: #080808;
 }
 
-/* BENEFÍCIOS */
+.plan-black .benefits i {
+  color: #080808;
+}
+
+
+.plan-black .choose-plan {
+  background: #080808;
+  color: #ffffff;
+}
+
 
 .benefits {
   display: flex;
