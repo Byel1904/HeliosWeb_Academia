@@ -3,10 +3,10 @@
 <img src="https://raw.githubusercontent.com/Byel1904/HeliosWeb_Academia/main/img/LogoHelios.png"
          width="220"
          alt="Helios">
+
 <h1 alien="center">
    H E L I O S
 </h1>
-
 
 ### FITNESS • PERFORMANCE • EVOLUTION
 
@@ -31,6 +31,7 @@ Com uma identidade visual própria, a Helios busca unir design, praticidade e in
 ## ✨ Funcionalidades
 
 ### 🏋️ Área do Aluno
+
 - Sistema de acesso por login.
 - Visualização de planos e benefícios.
 - Organização da rotina semanal de treinos.
@@ -38,12 +39,14 @@ Com uma identidade visual própria, a Helios busca unir design, praticidade e in
 - Navegação pela área do aluno.
 
 ### ⚙️ Área Administrativa
+
 - Acesso exclusivo para administração.
 - Painel administrativo.
 - Interface de gerenciamento.
 - Navegação entre as áreas do sistema.
 
 ### 🎯 Experiência Visual
+
 - Identidade visual própria.
 - Interface moderna.
 - Organização dos elementos e informações.
@@ -71,10 +74,10 @@ Com uma identidade visual própria, a Helios busca unir design, praticidade e in
 
 ## 🛠️ Tecnologias
 
-| Tecnologia | Descrição |
-|---|---| 
-| HTML5 | Estruturação das páginas |
-| CSS3 | Estilização e identidade visual |
+| Tecnologia | Descrição                        |
+| ---------- | -------------------------------- |
+| HTML5      | Estruturação das páginas         |
+| CSS3       | Estilização e identidade visual  |
 | JavaScript | Interatividade e funcionalidades |
 
 ## 📁 Estrutura do Projeto
@@ -101,7 +104,7 @@ HeliosWeb_Academia/
 
 ## 👨‍💻 Desenvolvedor
 
-**Gabryel Silva** 
+**Gabryel Silva**
 E
 **Henrique Silva**
 
@@ -109,7 +112,6 @@ Desenvolvimento e criação da plataforma Helios.
 
 [![GitHub](https://img.shields.io/badge/GitHub-Byel1904-181717?style=for-the-badge&logo=github)](https://github.com/Byel1904)
 [![GitHub](https://img.shields.io/badge/GitHub-Henrique498-181717?style=for-the-badge&logo=github)](https://github.com/Henrique498)
-
 
 ---
 

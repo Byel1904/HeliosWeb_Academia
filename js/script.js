@@ -38,3 +38,5 @@ togglePassword.addEventListener('click', () => {
 document.getElementById('loginForm').addEventListener('submit', (event) => {
   event.preventDefault();
 });
+
+

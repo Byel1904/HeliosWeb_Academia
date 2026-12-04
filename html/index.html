@@ -36,12 +36,27 @@
         <img src="../img/LogoMaster.png" alt="Logo Master" class="logo-icon" />
       </a>
 
+      <div class="hero">
+        <h1>
+          Treine com <span>método</span>.<br />
+          Evolua de verdade.
+        </h1>
+        <p>Planos, acompanhamentos e resultados em um só lugar.</p>
+
+        <ul class="hero-features">
+          <li><i class="fa-solid fa-dumbbell"></i>Treinos personalizados</li>
+          <li><i class="fa-solid fa-chart-line"></i>Acompanhe sua evolução</li>
+          <li>
+            <i class="fa-solid fa-user-group"></i>Suporte de profissionais
+          </li>
+        </ul>
+        <a href="planos.html" class="btn btn-primary">Ver planos</a>
+      </div>
+
       <div class="cta">
         <button type="button" class="open-login" id="openLogin">
           Já sou aluno
         </button>
-
-        <a href="planos.html" class="btn btn-pill">Planos</a>
       </div>
     </main>
 
@@ -66,48 +81,163 @@
         </a>
 
         <div class="login-content">
-          <h1>Bem-vindo de volta.</h1>
-          <p class="login-sub">Acesse sua conta pra continuar</p>
+          <div class="auth-tabs">
+            <button type="button" class="tab active" data-tab="login">
+              Entrar
+            </button>
+            <button type="button" class="tab" data-tab="register">
+              Criar conta
+            </button>
+          </div>
 
-          <form id="loginForm">
-            <input
-              type="email"
-              id="loginEmail"
-              placeholder="Digite seu e-mail"
-              autocomplete="email"
-              required
-            />
+          <!-- LOGIN -->
+          <div class="auth-panel active" data-panel="login">
+            <h1>Bem-vindo de volta.</h1>
+            <p class="login-sub">Acesse sua conta pra continuar</p>
 
-            <div class="password-field">
-              <input
-                type="password"
-                id="loginPassword"
-                placeholder="Digite sua senha"
-                autocomplete="current-password"
-                required
-              />
+            <button type="button" class="btn-social">
+              <i class="fa-brands fa-google"></i> Continuar com Google
+            </button>
+            <div class="divider"><span>ou</span></div>
 
-              <button
-                type="button"
-                id="togglePassword"
-                aria-label="Mostrar senha"
-              >
-                <i class="fa-regular fa-eye"></i>
-              </button>
-            </div>
+            <form id="loginForm">
+              <label class="field">
+                <i class="fa-regular fa-envelope"></i>
+                <input
+                  type="email"
+                  id="loginEmail"
+                  placeholder="Digite seu e-mail"
+                  autocomplete="email"
+                  required
+                />
+              </label>
 
-            <a href="#" class="register-link">Cadastre-se aqui.</a>
+              <div class="field password-field">
+                <i class="fa-solid fa-lock"></i>
+                <input
+                  type="password"
+                  id="loginPassword"
+                  placeholder="Digite sua senha"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  id="togglePassword"
+                  aria-label="Mostrar senha"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
 
-            <p
-              id="msgErro"
-              style="display: none; color: #ff6b6b; margin: 0"
-            ></p>
+              <div class="form-row">
+                <label class="check">
+                  <input type="checkbox" id="rememberMe" /> Lembrar de mim
+                </label>
+                <a href="#" class="link">Esqueci a senha</a>
+              </div>
 
-            <button type="submit" class="btn btn-block">Entrar</button>
-          </form>
+              <p
+                id="msgErro"
+                style="display: none; color: #ff6b6b; margin: 0"
+              ></p>
+
+              <button type="submit" class="btn btn-block">Entrar</button>
+            </form>
+          </div>
+
+          <!-- CADASTRO -->
+          <div class="auth-panel" data-panel="register">
+            <h1>Crie sua conta.</h1>
+            <p class="login-sub">Leva menos de 1 minuto</p>
+
+            <form id="registerForm">
+              <label class="field">
+                <i class="fa-regular fa-user"></i>
+                <input
+                  type="text"
+                  id="regNome"
+                  placeholder="Nome completo"
+                  autocomplete="name"
+                  required
+                />
+              </label>
+
+              <label class="field">
+                <i class="fa-regular fa-envelope"></i>
+                <input
+                  type="email"
+                  id="regEmail"
+                  placeholder="Digite seu e-mail"
+                  autocomplete="email"
+                  required
+                />
+              </label>
+
+              <div class="field password-field">
+                <i class="fa-solid fa-lock"></i>
+                <input
+                  type="password"
+                  id="regSenha"
+                  placeholder="Senha (mín. 8 caracteres)"
+                  minlength="8"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-pass"
+                  data-target="regSenha"
+                  aria-label="Mostrar senha"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <div class="strength"><span id="strengthBar"></span></div>
+
+              <div class="field password-field">
+                <i class="fa-solid fa-lock"></i>
+                <input
+                  type="password"
+                  id="regConfirma"
+                  placeholder="Confirmar senha"
+                  autocomplete="new-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="toggle-pass"
+                  data-target="regConfirma"
+                  aria-label="Mostrar senha"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+
+              <label class="check">
+                <input type="checkbox" id="regTermos" required />
+                Li e aceito os <a href="#" class="link">termos de uso</a>
+              </label>
+
+              <p id="msgRegErro" class="form-error"></p>
+
+              <button type="submit" class="btn btn-block">Criar conta</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="auth-footer">
+          <div class="auth-perks">
+            <span
+              ><i class="fa-solid fa-shield-halved"></i> Dados protegidos</span
+            >
+            <span><i class="fa-solid fa-bolt"></i> Acesso imediato</span>
+          </div>
+          <p>Precisa de ajuda? <a href="#" class="link">Fale com a gente</a></p>
         </div>
       </section>
     </div>
+
     <script src="../js/login.js"></script>
     <script src="../js/script.js"></script>
   </body>
