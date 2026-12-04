@@ -1,7 +1,7 @@
 :root {
   --amber: #0044ff;
   --orange: #2343f5;
-  --texto-suave: #b8b8b8;
+  --texto-suave: #d0d6df;
   --fonte-titulo: 'Marcellus', serif;
   --fonte-texto: Arial, sans-serif;
 }
@@ -175,6 +175,14 @@ body {
   transform: translateY(-2px);
 }
 
+.hero .btn-primary {
+  height: 50px;
+  padding: 0 44px;
+  margin-top: 16px;
+  border-radius: 999px;
+  font-size: 18px;
+}
+
 .open-login {
   background: transparent;
   border: 2px solid rgba(255, 255, 255, 0.5);
@@ -184,6 +192,21 @@ body {
 .open-login:hover {
   background: rgba(255, 255, 255, 0.12);
   border-color: #fff;
+}
+
+.cta-title {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 26px;
+  color: #fff;
+  text-align: center;
+}
+
+.cta-sub {
+  margin-bottom: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  text-align: center;
 }
 
 /* ===== MODAL ===== */
@@ -196,6 +219,7 @@ body {
   justify-content: flex-end;
   padding: 0;
   background: transparent;
+  pointer-events: none;
 }
 
 .login-modal-overlay.active {
@@ -210,12 +234,17 @@ body {
   padding: 28px 5.5%;
   border: 0;
   border-radius: 0;
-  background: #202020;
+  background: rgba(8, 28, 45, 0.35);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
   overflow-y: auto;
+  pointer-events: auto;
 }
 
 .close-login {
@@ -253,6 +282,15 @@ body {
   font-weight: 400;
   text-align: center;
   white-space: nowrap;
+}
+
+.login-sub,
+.auth-footer p {
+  color: #c4ccd8;
+}
+
+.login-content input::placeholder {
+  color: #c4ccd8;
 }
 
 .login-sub {
@@ -322,7 +360,8 @@ body {
   width: 100%;
   height: 44px;
   padding: 0 14px;
-  border: 1px solid #858585;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 30px;
   outline: none;
   background: rgba(255, 255, 255, 0.04);
@@ -345,7 +384,7 @@ body {
 .login-content input:-webkit-autofill:hover,
 .login-content input:-webkit-autofill:focus {
   -webkit-text-fill-color: #fff;
-  -webkit-box-shadow: 0 0 0 1000px #202020 inset;
+  caret-color: #fff;
   transition: background-color 9999s ease-in-out 0s;
 }
 
@@ -470,12 +509,20 @@ body {
 
 /* centraliza o conteúdo na altura do painel */
 .login-modal {
-  justify-content: center;
+  justify-content: flex-start;
   gap: 8px;
 }
 
+.logo-modal {
+  margin-top: auto;
+}
+
+.auth-footer {
+  margin-bottom: auto;
+}
+
 .login-content {
-  margin-top: 10px;
+  margin-top: auto;
 }
 
 /* botão Google */
@@ -488,7 +535,8 @@ body {
   gap: 10px;
   border: 1px solid #858585;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   color: #fff;
   font-family: var(--fonte-texto);
   font-size: 13px;
@@ -577,6 +625,21 @@ body {
     padding: 36px 20px;
     border-left: none;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cta-title {
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    font-size: 26px;
+    color: #fff;
+    text-align: center;
+  }
+
+  .cta-sub {
+    margin-bottom: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    text-align: center;
   }
 
   .cta .btn,

@@ -9,7 +9,7 @@ const PAGINA_ALUNO = 'home.html';
 const PAGINA_POS_CADASTRO = 'planos.html';
 const CHAVE_USUARIOS = 'masterUsuarios';
 
-/* ---------- ABAS ---------- */
+/* ABAS */
 document.addEventListener('click', function (e) {
   const tab = e.target.closest('.auth-tabs .tab');
   if (!tab) return;
@@ -25,18 +25,20 @@ document.addEventListener('click', function (e) {
   if (painel) painel.classList.add('active');
 });
 
-/* ---------- MOSTRAR SENHA (cadastro) ---------- */
+/* MOSTRAR SENHA (cadastro) */
 document.addEventListener('click', function (e) {
   const btn = e.target.closest('.toggle-pass');
   if (!btn) return;
   const input = document.getElementById(btn.dataset.target);
   const icon = btn.querySelector('i');
-  const mostrar = input.type === 'password';
-  input.type = mostrar ? 'text' : 'password';
-  icon.className = mostrar ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+  const mostrarSenha = input.type === 'password';
+  input.type = mostrarSenha ? 'text' : 'password';
+  icon.className = mostrarSenha
+    ? 'fa-regular fa-eye-slash'
+    : 'fa-regular fa-eye';
 });
 
-/* ---------- FORÇA DA SENHA ---------- */
+/* FORÇA DA SENHA */
 const strengthBar = document.getElementById('strengthBar');
 const regSenhaInput = document.getElementById('regSenha');
 
@@ -59,7 +61,7 @@ if (strengthBar && regSenhaInput) {
   });
 }
 
-/* ---------- UTILIDADES ---------- */
+/* UTILIDADES */
 async function hashSenha(senha) {
   const dados = new TextEncoder().encode(senha);
   const buffer = await crypto.subtle.digest('SHA-256', dados);
@@ -90,7 +92,7 @@ function esconder(el) {
   if (el) el.style.display = 'none';
 }
 
-/* ---------- LOGIN ---------- */
+/* LOGIN */
 const form = document.getElementById('loginForm');
 const inputUsuario = document.getElementById('loginEmail');
 const inputSenha = document.getElementById('loginPassword');
@@ -136,7 +138,7 @@ if (form && inputUsuario && inputSenha) {
   });
 }
 
-/* ---------- CADASTRO ---------- */
+/* CADASTRO */
 const formCadastro = document.getElementById('registerForm');
 const msgRegErro = document.getElementById('msgRegErro');
 
