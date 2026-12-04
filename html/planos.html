@@ -25,6 +25,9 @@
 
   <body>
     <div class="background">
+      <video autoplay muted loop playsinline>
+        <source src="../video/video_planos.mp4" type="video/mp4" />
+      </video>
       <div class="overlay"></div>
     </div>
 
@@ -181,12 +184,20 @@
 
             <div class="field">
               <label for="estado">Estado</label>
-              <input type="text" id="estado" placeholder="Selecione seu estado" />
+              <input
+                type="text"
+                id="estado"
+                placeholder="Selecione seu estado"
+              />
             </div>
 
             <div class="field">
               <label for="cidade">Cidade</label>
-              <input type="text" id="cidade" placeholder="Selecione sua cidade" />
+              <input
+                type="text"
+                id="cidade"
+                placeholder="Selecione sua cidade"
+              />
             </div>
 
             <div class="field full">
@@ -206,7 +217,11 @@
 
             <div class="field">
               <label for="complemento">Complemento (opcional)</label>
-              <input type="text" id="complemento" placeholder="Digite seu complemento" />
+              <input
+                type="text"
+                id="complemento"
+                placeholder="Digite seu complemento"
+              />
             </div>
           </div>
 
@@ -225,30 +240,54 @@
                   <span class="payment-info">
                     <strong>Cartão de Crédito</strong>
                     <span class="brands">
-                      <span class="brand-item" title="Visa"><i class="fa-brands fa-cc-visa"></i></span>
-                      <span class="brand-item" title="Mastercard"><i class="fa-brands fa-cc-mastercard"></i></span>
-                      <span class="brand-item" title="American Express"><img src="../img/amex.svg" alt="Amex" /></span>
-                      <span class="brand-item" title="Diners Club"><img src="../img/diners-club.svg" alt="Diners Club" /></span>
-                      <span class="brand-item" title="Elo"><img src="../img/elo.svg" alt="Elo" /></span>
+                      <span class="brand-item" title="Visa"
+                        ><i class="fa-brands fa-cc-visa"></i
+                      ></span>
+                      <span class="brand-item" title="Mastercard"
+                        ><i class="fa-brands fa-cc-mastercard"></i
+                      ></span>
+                      <span class="brand-item" title="American Express"
+                        ><img src="../img/amex.svg" alt="Amex"
+                      /></span>
+                      <span class="brand-item" title="Diners Club"
+                        ><img src="../img/diners-club.svg" alt="Diners Club"
+                      /></span>
+                      <span class="brand-item" title="Elo"
+                        ><img src="../img/elo.svg" alt="Elo"
+                      /></span>
                     </span>
                   </span>
                   <input type="radio" name="payment" value="credito" />
                 </span>
 
                 <div class="card-fields smart-fields">
-                  <h4 class="fields-section-title full">Informações do Cartão</h4>
+                  <h4 class="fields-section-title full">
+                    Informações do Cartão
+                  </h4>
 
                   <div class="field">
                     <label for="nome-cartao-credito">Nome no cartão</label>
-                    <input type="text" id="nome-cartao-credito" placeholder="Nome no cartão" />
+                    <input
+                      type="text"
+                      id="nome-cartao-credito"
+                      placeholder="Nome no cartão"
+                    />
                   </div>
 
                   <div class="field">
                     <label for="numero-cartao-credito">Número do Cartão</label>
                     <div class="input-icon-wrap">
                       <i class="fa-solid fa-credit-card input-icon-left"></i>
-                      <input type="password" id="numero-cartao-credito" placeholder="1234 1234 1234 1234" />
-                      <button type="button" class="toggle-card-eye" aria-label="Mostrar ou ocultar número">
+                      <input
+                        type="password"
+                        id="numero-cartao-credito"
+                        placeholder="1234 1234 1234 1234"
+                      />
+                      <button
+                        type="button"
+                        class="toggle-card-eye"
+                        aria-label="Mostrar ou ocultar número"
+                      >
                         <i class="fa-regular fa-eye-slash"></i>
                       </button>
                     </div>
@@ -256,7 +295,11 @@
 
                   <div class="field">
                     <label for="validade-credito">Validade</label>
-                    <input type="text" id="validade-credito" placeholder="MM / YY" />
+                    <input
+                      type="text"
+                      id="validade-credito"
+                      placeholder="MM / YY"
+                    />
                   </div>
 
                   <div class="field">
@@ -264,15 +307,25 @@
                     <input type="text" id="cvv-credito" placeholder="CVV" />
                   </div>
 
-                  <h4 class="fields-section-title full">Informações de Cobrança</h4>
+                  <h4 class="fields-section-title full">
+                    Informações de Cobrança
+                  </h4>
 
                   <div class="field full">
-                    <label for="titular-credito">Nome do titular do cartão</label>
-                    <input type="text" id="titular-credito" placeholder="Nome do titular do cartão" />
+                    <label for="titular-credito"
+                      >Nome do titular do cartão</label
+                    >
+                    <input
+                      type="text"
+                      id="titular-credito"
+                      placeholder="Nome do titular do cartão"
+                    />
                   </div>
 
                   <div class="field">
-                    <label for="tipo-doc-credito">Selecione o tipo de documento</label>
+                    <label for="tipo-doc-credito"
+                      >Selecione o tipo de documento</label
+                    >
                     <select id="tipo-doc-credito">
                       <option value="cpf" selected>CPF</option>
                       <option value="cnpj">CNPJ</option>
@@ -280,8 +333,14 @@
                   </div>
 
                   <div class="field">
-                    <label for="doc-titular-credito">Documento do titular do cartão</label>
-                    <input type="text" id="doc-titular-credito" placeholder="000.000.000-00" />
+                    <label for="doc-titular-credito"
+                      >Documento do titular do cartão</label
+                    >
+                    <input
+                      type="text"
+                      id="doc-titular-credito"
+                      placeholder="000.000.000-00"
+                    />
                   </div>
                 </div>
               </span>
@@ -294,22 +353,38 @@
                   <span class="payment-info">
                     <strong>Cartão de Débito</strong>
                     <span class="brands">
-                      <span class="brand-item" title="Itaú"><img src="../img/itau.svg" alt="Itaú" /></span>
-                      <span class="brand-item" title="Banco do Brasil"><img src="../img/banco_do_brasi.svg" alt="Banco do Brasil" /></span>
-                      <span class="brand-item" title="Inter"><img src="../img/inter.svg" alt="Inter" /></span>
-                      <span class="brand-item" title="Bradesco"><img src="../img/bradesco.svg" alt="Bradesco" /></span>
+                      <span class="brand-item" title="Itaú"
+                        ><img src="../img/itau.svg" alt="Itaú"
+                      /></span>
+                      <span class="brand-item" title="Banco do Brasil"
+                        ><img
+                          src="../img/banco_do_brasi.svg"
+                          alt="Banco do Brasil"
+                      /></span>
+                      <span class="brand-item" title="Inter"
+                        ><img src="../img/inter.svg" alt="Inter"
+                      /></span>
+                      <span class="brand-item" title="Bradesco"
+                        ><img src="../img/bradesco.svg" alt="Bradesco"
+                      /></span>
                     </span>
                   </span>
                   <input type="radio" name="payment" value="debito" />
                 </span>
 
                 <div class="card-fields smart-fields">
-                  <h4 class="fields-section-title full">Informações do Cartão</h4>
+                  <h4 class="fields-section-title full">
+                    Informações do Cartão
+                  </h4>
 
                   <div class="debit-top-row full">
                     <div class="field">
                       <label for="nome-cartao-debito">Nome no cartão</label>
-                      <input type="text" id="nome-cartao-debito" placeholder="Nome no cartão" />
+                      <input
+                        type="text"
+                        id="nome-cartao-debito"
+                        placeholder="Nome no cartão"
+                      />
                     </div>
 
                     <div class="field">
@@ -327,8 +402,16 @@
                       <label for="numero-cartao-debito">Número do Cartão</label>
                       <div class="input-icon-wrap">
                         <i class="fa-solid fa-credit-card input-icon-left"></i>
-                        <input type="password" id="numero-cartao-debito" placeholder="1234 1234 1234 1234" />
-                        <button type="button" class="toggle-card-eye" aria-label="Mostrar ou ocultar número">
+                        <input
+                          type="password"
+                          id="numero-cartao-debito"
+                          placeholder="1234 1234 1234 1234"
+                        />
+                        <button
+                          type="button"
+                          class="toggle-card-eye"
+                          aria-label="Mostrar ou ocultar número"
+                        >
                           <i class="fa-regular fa-eye-slash"></i>
                         </button>
                       </div>
@@ -337,7 +420,11 @@
 
                   <div class="field">
                     <label for="validade-debito">Validade</label>
-                    <input type="text" id="validade-debito" placeholder="MM / YY" />
+                    <input
+                      type="text"
+                      id="validade-debito"
+                      placeholder="MM / YY"
+                    />
                   </div>
 
                   <div class="field">
@@ -345,15 +432,25 @@
                     <input type="text" id="cvv-debito" placeholder="CVV" />
                   </div>
 
-                  <h4 class="fields-section-title full">Informações de Cobrança</h4>
+                  <h4 class="fields-section-title full">
+                    Informações de Cobrança
+                  </h4>
 
                   <div class="field full">
-                    <label for="titular-debito">Nome do titular do cartão</label>
-                    <input type="text" id="titular-debito" placeholder="Nome do titular do cartão" />
+                    <label for="titular-debito"
+                      >Nome do titular do cartão</label
+                    >
+                    <input
+                      type="text"
+                      id="titular-debito"
+                      placeholder="Nome do titular do cartão"
+                    />
                   </div>
 
                   <div class="field">
-                    <label for="tipo-doc-debito">Selecione o tipo de documento</label>
+                    <label for="tipo-doc-debito"
+                      >Selecione o tipo de documento</label
+                    >
                     <select id="tipo-doc-debito">
                       <option value="cpf" selected>CPF</option>
                       <option value="cnpj">CNPJ</option>
@@ -361,8 +458,14 @@
                   </div>
 
                   <div class="field">
-                    <label for="doc-titular-debito">Documento do titular do cartão</label>
-                    <input type="text" id="doc-titular-debito" placeholder="000.000.000-00" />
+                    <label for="doc-titular-debito"
+                      >Documento do titular do cartão</label
+                    >
+                    <input
+                      type="text"
+                      id="doc-titular-debito"
+                      placeholder="000.000.000-00"
+                    />
                   </div>
                 </div>
               </span>
@@ -385,12 +488,16 @@
           <div class="selected-plan">Plano Black</div>
           <div class="plan-perk-box">
             <i class="fa-solid fa-dumbbell"></i>
-            <span>Com o plano Master você pode treinar e aproveitar os benefícios!</span>
+            <span
+              >Com o plano Master você pode treinar e aproveitar os
+              benefícios!</span
+            >
           </div>
         </div>
 
         <p class="checkout-disclaimer">
-          Uma cobrança é gerada a cada mês. Assim você treina sem comprometer o limite total do seu cartão com este valor.
+          Uma cobrança é gerada a cada mês. Assim você treina sem comprometer o
+          limite total do seu cartão com este valor.
         </p>
       </aside>
     </section>

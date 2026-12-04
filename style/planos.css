@@ -3,8 +3,8 @@
   --orange: #2343f5;
   --card: #0e1c2b;
   --white: #fafafa;
-  --font-title: "Oswald", sans-serif;
-  --font-text: "Marcellus", serif;
+  --font-title: 'Oswald', sans-serif;
+  --font-text: 'Marcellus', serif;
 }
 
 * {
@@ -33,13 +33,15 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(3px);
+  /* Remova ou diminua o blur se quiser o vídeo mais nítido como na home */
+  filter: blur(1px);
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(5, 16, 29, 0.88);
+  /* Diminua de 0.88 para 0.65 ou 0.72 para o vídeo aparecer melhor sem atrapalhar a leitura */
+  background: rgba(5, 16, 29, 0.7);
   z-index: 1;
 }
 
@@ -125,7 +127,6 @@ body {
   border-radius: 8px;
 }
 
-
 .plan-card h2 {
   display: flex;
   justify-content: center;
@@ -149,7 +150,7 @@ body {
 
 .plan-black {
   background: #ffffff;
-  border-color:#ffffff ;
+  border-color: #ffffff;
   color: #080808;
 }
 
@@ -162,12 +163,10 @@ body {
   color: #080808;
 }
 
-
 .plan-black .choose-plan {
   background: #080808;
   color: #ffffff;
 }
-
 
 .benefits {
   display: flex;
@@ -356,7 +355,7 @@ body {
   margin-bottom: 28px;
   color: #111;
   text-decoration: none;
-  font-family: "Marcellus", serif;
+  font-family: 'Marcellus', serif;
   font-size: 26px;
 }
 
@@ -447,7 +446,7 @@ body {
   transition: border-color 0.2s ease;
 }
 
-.payment-option:has(input[type="radio"]:checked) {
+.payment-option:has(input[type='radio']:checked) {
   border-color: #ffb400;
 }
 
@@ -476,7 +475,7 @@ body {
   color: #111;
 }
 
-.payment-header input[type="radio"] {
+.payment-header input[type='radio'] {
   width: 16px;
   height: 16px;
   accent-color: #0044ff;
@@ -533,7 +532,7 @@ body {
   border-top: 1px solid #eceef2;
 }
 
-.payment-option:has(input[type="radio"]:checked) .card-fields {
+.payment-option:has(input[type='radio']:checked) .card-fields {
   display: grid;
 }
 
@@ -833,4 +832,109 @@ body {
 
 .register-login a {
   color: var(--amber);
+}
+
+.plans-container {
+  align-items: center;
+  padding: 40px 4% 60px;
+}
+
+.plans {
+  max-width: 1400px;
+  gap: 36px;
+}
+
+.plan-card {
+  min-height: 560px;
+  padding: 32px 30px 30px;
+  border-radius: 14px;
+}
+
+.plan-card h2 {
+  margin-bottom: 28px;
+  font-size: 42px;
+}
+
+.benefits {
+  gap: 18px;
+}
+
+.benefits li {
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.benefits i {
+  width: 24px;
+  min-width: 24px;
+  font-size: 22px;
+}
+
+.price {
+  margin-bottom: 30px;
+  font-size: 18px;
+}
+
+.price strong {
+  font-size: 36px;
+}
+
+.choose-plan {
+  min-height: 54px;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+}
+
+/* mantém o botão do Black branco também */
+.plan-black .choose-plan {
+  color: #ffffff;
+}
+
+/* RESPONSIVO */
+
+@media (max-width: 1100px) {
+  .plans {
+    gap: 20px;
+  }
+
+  .plan-card {
+    padding: 26px 20px 24px;
+  }
+
+  .plan-card h2 {
+    font-size: 34px;
+  }
+
+  .benefits li {
+    font-size: 14px;
+  }
+
+  .price strong {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .plans {
+    max-width: 460px;
+    grid-template-columns: 1fr;
+  }
+
+  .plan-card {
+    min-height: 0;
+  }
+
+  .plan-card h2 {
+    font-size: 38px;
+  }
+
+  .benefits li {
+    font-size: 16px;
+  }
+
+  .price strong {
+    font-size: 34px;
+  }
 }
