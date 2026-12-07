@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Master ADM</title>
+    <title>Academia Master — Admin</title>
 
     <link rel="icon" href="../img/LogoMaster.png" type="image/png" />
     <link rel="stylesheet" href="../style/adm.css" />
@@ -12,38 +12,57 @@
 
   <body>
     <header>
-      <h1>Master ADM</h1>
+      <div class="brand">
+        <img
+          src="../img/LogoMaster.png"
+          alt="Academia Master"
+          class="brand-logo"
+        />
+        <div class="brand-text">
+          <span class="brand-name">Academia <strong>Master</strong></span>
+          <span class="brand-badge">Admin</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="unidade-info">Unidade Principal</span>
+        <div class="user-pill">
+          <div class="user-avatar">AD</div>
+          <span>Administrador</span>
+        </div>
+      </div>
     </header>
 
     <div class="container">
       <nav>
         <button type="button" class="nav-item active" data-tela="painel">
-          <i></i>
+          <i data-lucide="layout-dashboard"></i>
           <span>Painel</span>
         </button>
 
         <button type="button" class="nav-item" data-tela="alunos">
-          <i></i>
+          <i data-lucide="user-plus"></i>
           <span>Alunos</span>
         </button>
 
         <button type="button" class="nav-item" data-tela="matriculas">
-          <i></i>
+          <i data-lucide="credit-card"></i>
           <span>Matrículas</span>
         </button>
 
         <button type="button" class="nav-item" data-tela="funcionarios">
-          <i></i>
-          <span>Funcionário</span>
+          <i data-lucide="users"></i>
+          <span>Funcionários</span>
         </button>
 
         <button type="button" class="nav-item" data-tela="configuracoes">
-          <i></i>
+          <i data-lucide="settings"></i>
           <span>Configurações</span>
         </button>
       </nav>
 
       <main>
+        <!-- PAINEL -->
         <section class="tela ativa" id="painel">
           <section class="card-indicadores">
             <h3>Painel do Gestor</h3>
@@ -65,34 +84,70 @@
               </div>
 
               <div class="indicador">
-                <p>Taxas de evasão</p>
-                <strong>3.2%</strong>
+                <p>Taxa de evasão</p>
+                <strong>3,2%</strong>
               </div>
             </div>
           </section>
 
           <section class="card-grafico">
-            <h3>Gráfico de Receita</h3>
+            <h3>Receita Mensal</h3>
 
             <div class="grafico-container">
               <svg viewBox="0 0 640 140" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient
+                    id="areaGradiente"
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop
+                      offset="0%"
+                      stop-color="#38BDF8"
+                      stop-opacity="0.25"
+                    />
+                    <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
                 <path
                   d="
-                                M 0 90
-                                C 5 65, 12 12, 20 35
-                                C 35 55, 55 90, 75 112
-                                C 85 125, 115 65, 145 48
-                                C 160 38, 175 100, 200 132
-                                C 215 155, 235 85, 255 65
-                                C 270 45, 310 120, 335 130
-                                C 355 140, 365 120, 385 90
-                                C 400 68, 420 50, 440 38
-                                C 450 30, 470 75, 485 95
-                                C 495 110, 505 75, 530 30
-                                C 545 0, 545 0, 555 35
-                                C 570 75, 585 95, 595 100
-                                C 605 110, 615 45, 640 15
-                            "
+                    M 0 90
+                    C 5 65, 12 12, 20 35
+                    C 35 55, 55 90, 75 112
+                    C 85 125, 115 65, 145 48
+                    C 160 38, 175 100, 200 132
+                    C 215 155, 235 85, 255 65
+                    C 270 45, 310 120, 335 130
+                    C 355 140, 365 120, 385 90
+                    C 400 68, 420 50, 440 38
+                    C 450 30, 470 75, 485 95
+                    C 495 110, 505 75, 530 30
+                    C 545 0, 545 0, 555 35
+                    C 570 75, 585 95, 595 100
+                    C 605 110, 615 45, 640 15
+                    L 640 140 L 0 140 Z
+                  "
+                  style="fill: url(#areaGradiente); stroke: none"
+                />
+                <path
+                  d="
+                    M 0 90
+                    C 5 65, 12 12, 20 35
+                    C 35 55, 55 90, 75 112
+                    C 85 125, 115 65, 145 48
+                    C 160 38, 175 100, 200 132
+                    C 215 155, 235 85, 255 65
+                    C 270 45, 310 120, 335 130
+                    C 355 140, 365 120, 385 90
+                    C 400 68, 420 50, 440 38
+                    C 450 30, 470 75, 485 95
+                    C 495 110, 505 75, 530 30
+                    C 545 0, 545 0, 555 35
+                    C 570 75, 585 95, 595 100
+                    C 605 110, 615 45, 640 15
+                  "
                 />
               </svg>
             </div>
@@ -115,37 +170,29 @@
                 <tr>
                   <td>Ana Souza</td>
                   <td>Plano Fit</td>
-                  <td>
-                    <span class="status ativo">Ativo</span>
-                  </td>
-                  <td>12/06</td>
+                  <td><span class="status ativo">Ativo</span></td>
+                  <td class="data-col">12/06</td>
                 </tr>
 
                 <tr>
                   <td>Bruno Lima</td>
                   <td>Plano Black</td>
-                  <td>
-                    <span class="status ativo">Ativo</span>
-                  </td>
-                  <td>10/06</td>
+                  <td><span class="status ativo">Ativo</span></td>
+                  <td class="data-col">10/06</td>
                 </tr>
 
                 <tr>
                   <td>Julia Mendes</td>
                   <td>Plano Black</td>
-                  <td>
-                    <span class="status pendente">Pendente</span>
-                  </td>
-                  <td>09/06</td>
+                  <td><span class="status pendente">Pendente</span></td>
+                  <td class="data-col">09/06</td>
                 </tr>
 
                 <tr>
                   <td>Pedro Tavares</td>
                   <td>Plano Basic</td>
-                  <td>
-                    <span class="status inativo">Inativo</span>
-                  </td>
-                  <td>03/06</td>
+                  <td><span class="status inativo">Inativo</span></td>
+                  <td class="data-col">03/06</td>
                 </tr>
               </tbody>
             </table>
@@ -158,7 +205,6 @@
 
           <div class="card-cadastro">
             <form id="form-cadastro-aluno" class="cadastro-grid">
-              <!-- Coluna da Esquerda: Campos do Formulário -->
               <div class="coluna-formulario">
                 <h3>Dados Pessoais</h3>
 
@@ -210,16 +256,22 @@
                   </div>
                 </div>
 
-                <h3 class="subtitulo-plano">Plano e Matricula</h3>
+                <h3 class="subtitulo-plano">Plano e Matrícula</h3>
 
                 <div class="inputs-grid">
                   <div class="input-group">
                     <label for="aluno-plano">Plano</label>
-                    <input type="text" id="aluno-plano" name="plano" readonly />
+                    <input
+                      type="text"
+                      id="aluno-plano"
+                      name="plano"
+                      value="Plano Black"
+                      readonly
+                    />
                   </div>
 
                   <div class="input-group">
-                    <label for="aluno-inicio">Data de inicio</label>
+                    <label for="aluno-inicio">Data de início</label>
                     <input
                       type="text"
                       id="aluno-inicio"
@@ -238,21 +290,20 @@
                 </div>
               </div>
 
-              <!-- Coluna da Direita: Cards de Planos -->
               <div class="coluna-planos">
                 <div class="plano-card" data-plano="Plano Basic">
                   <strong>Plano Basic</strong>
-                  <span>R$ 90,00/mes</span>
+                  <span>R$ 90,00/mês</span>
                 </div>
 
                 <div class="plano-card" data-plano="Plano Fit">
                   <strong>Plano Fit</strong>
-                  <span>R$ 119,90/mes</span>
+                  <span>R$ 119,90/mês</span>
                 </div>
 
                 <div class="plano-card selecionado" data-plano="Plano Black">
                   <strong>Plano Black</strong>
-                  <span>R$ 159,90/mes</span>
+                  <span>R$ 159,90/mês</span>
                 </div>
               </div>
             </form>
@@ -261,15 +312,13 @@
 
         <!-- MATRÍCULAS -->
         <section class="tela" id="matriculas">
-          <!-- Barra Superior -->
           <div class="matriculas-header">
-            <h2>Controle de Matriculas</h2>
+            <h2>Controle de Matrículas</h2>
             <button type="button" class="btn-nova-matricula">
-              + Nova Matricula
+              + Nova Matrícula
             </button>
           </div>
 
-          <!-- Barra de Busca e Filtros -->
           <div class="matriculas-filtros">
             <div class="busca-box">
               <input
@@ -279,30 +328,34 @@
               />
             </div>
 
-            <button type="button" class="filtro-btn" data-filtro="status">
-              <span>Status</span>
-              <i></i>
-            </button>
+            <select id="filtro-matricula-status" class="filtro-select">
+              <option value="">Status: Todos</option>
+              <option value="Ativo">Ativo</option>
+              <option value="Pendente">Pendente</option>
+              <option value="Inativo">Inativo</option>
+            </select>
 
-            <button type="button" class="filtro-btn" data-filtro="plano">
-              <span>Plano</span>
-              <i></i>
-            </button>
+            <select id="filtro-matricula-plano" class="filtro-select">
+              <option value="">Plano: Todos</option>
+              <option value="Plano Basic">Plano Basic</option>
+              <option value="Plano Fit">Plano Fit</option>
+              <option value="Plano Black">Plano Black</option>
+            </select>
 
-            <button type="button" class="filtro-btn" data-filtro="data">
-              <span>Data</span>
-              <i></i>
-            </button>
+            <select id="filtro-matricula-ordem" class="filtro-select">
+              <option value="">Ordenar por Data</option>
+              <option value="recente">Mais recentes</option>
+              <option value="antiga">Mais antigas</option>
+            </select>
           </div>
 
-          <!-- Tabela de Matrículas -->
           <div class="card-matriculas">
             <table class="tabela-matriculas">
               <thead>
                 <tr>
                   <th>Aluno</th>
                   <th>Plano</th>
-                  <th>Inicio</th>
+                  <th>Início</th>
                   <th>Vencimento</th>
                   <th>Status</th>
                   <th>Valor</th>
@@ -316,9 +369,9 @@
                   <td>Plano Fit</td>
                   <td class="data-col">28/09/2026</td>
                   <td class="data-col">28/11/2026</td>
-                  <td><span class="badge-status">Ativo</span></td>
-                  <td class="valor-col">R$ 189,90</td>
-                  <td class="acoes-col">...</td>
+                  <td><span class="badge-status ativo">Ativo</span></td>
+                  <td class="valor-col">R$ 119,90</td>
+                  <td class="acoes-col" title="Alternar status">•••</td>
                 </tr>
 
                 <tr>
@@ -326,9 +379,9 @@
                   <td>Plano Black</td>
                   <td class="data-col">10/12/2025</td>
                   <td class="data-col">10/02/2026</td>
-                  <td><span class="badge-status">Ativo</span></td>
-                  <td class="valor-col">R$ 99,90</td>
-                  <td class="acoes-col">...</td>
+                  <td><span class="badge-status ativo">Ativo</span></td>
+                  <td class="valor-col">R$ 159,90</td>
+                  <td class="acoes-col" title="Alternar status">•••</td>
                 </tr>
 
                 <tr>
@@ -336,9 +389,9 @@
                   <td>Plano Black</td>
                   <td class="data-col">20/04/2026</td>
                   <td class="data-col">20/10/2026</td>
-                  <td><span class="badge-status">Pendente</span></td>
-                  <td class="valor-col">R$ 249,90</td>
-                  <td class="acoes-col">...</td>
+                  <td><span class="badge-status pendente">Pendente</span></td>
+                  <td class="valor-col">R$ 159,90</td>
+                  <td class="acoes-col" title="Alternar status">•••</td>
                 </tr>
 
                 <tr>
@@ -346,9 +399,9 @@
                   <td>Plano Basic</td>
                   <td class="data-col">01/03/2026</td>
                   <td class="data-col">01/08/2026</td>
-                  <td><span class="badge-status">Inativo</span></td>
-                  <td class="valor-col">R$ 99,90</td>
-                  <td class="acoes-col">...</td>
+                  <td><span class="badge-status inativo">Inativo</span></td>
+                  <td class="valor-col">R$ 90,00</td>
+                  <td class="acoes-col" title="Alternar status">•••</td>
                 </tr>
               </tbody>
             </table>
@@ -356,11 +409,9 @@
         </section>
 
         <!-- FUNCIONÁRIOS -->
-
-        <!-- FUNCIONÁRIOS -->
         <section class="tela" id="funcionarios">
           <div class="funcionarios-titulo">
-            <h2>Cadastro de Funcionários</h2>
+            <h2>Equipe e Funcionários</h2>
           </div>
 
           <div class="funcionarios-filtros">
@@ -370,8 +421,8 @@
               placeholder="Buscar funcionários..."
             />
 
-            <select id="filtro-cargo">
-              <option value="">Cargo</option>
+            <select id="filtro-cargo" class="filtro-select">
+              <option value="">Cargo: Todos</option>
               <option value="Instrutor de Musculação">
                 Instrutor de Musculação
               </option>
@@ -379,15 +430,15 @@
               <option value="Personal / Avaliador">Personal / Avaliador</option>
             </select>
 
-            <select id="filtro-turno">
-              <option value="">Turno</option>
+            <select id="filtro-turno" class="filtro-select">
+              <option value="">Turno: Todos</option>
               <option value="Manhã">Manhã</option>
               <option value="Tarde">Tarde</option>
               <option value="Noite">Noite</option>
             </select>
 
-            <select id="filtro-status">
-              <option value="">Status</option>
+            <select id="filtro-status" class="filtro-select">
+              <option value="">Status: Todos</option>
               <option value="Ativo">Ativo</option>
               <option value="Férias">Férias</option>
               <option value="Inativo">Inativo</option>
@@ -399,7 +450,7 @@
               <thead>
                 <tr>
                   <th>Nome</th>
-                  <th>Funcionário</th>
+                  <th>Cargo</th>
                   <th>Turno</th>
                   <th>Telefone</th>
                   <th>Status</th>
@@ -414,7 +465,7 @@
                   <td>Manhã</td>
                   <td class="telefone-funcionario">(11) 95496-2394</td>
                   <td><span class="status-funcionario ativo">Ativo</span></td>
-                  <td class="acoes-funcionario">...</td>
+                  <td class="acoes-funcionario" title="Alternar status">•••</td>
                 </tr>
 
                 <tr>
@@ -423,7 +474,7 @@
                   <td>Tarde</td>
                   <td class="telefone-funcionario">(11) 93456-6436</td>
                   <td><span class="status-funcionario ativo">Ativo</span></td>
-                  <td class="acoes-funcionario">...</td>
+                  <td class="acoes-funcionario" title="Alternar status">•••</td>
                 </tr>
 
                 <tr>
@@ -432,14 +483,12 @@
                   <td>Noite</td>
                   <td class="telefone-funcionario">(11) 97843-7568</td>
                   <td><span class="status-funcionario ferias">Férias</span></td>
-                  <td class="acoes-funcionario">...</td>
+                  <td class="acoes-funcionario" title="Alternar status">•••</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </section>
-
-        <!-- CONFIGURAÇÕES -->
 
         <!-- CONFIGURAÇÕES -->
         <section class="tela" id="configuracoes">
@@ -466,7 +515,8 @@
           </div>
 
           <div class="card-configuracoes">
-            <div class="conteudo-configuracao">
+            <!-- ABA 1: DADOS DA UNIDADE -->
+            <div class="conteudo-configuracao" data-conteudo-aba="unidade">
               <h3>Informações do Estabelecimento</h3>
 
               <form id="form-configuracoes">
@@ -477,34 +527,60 @@
                       type="text"
                       id="nome-academia"
                       name="nome-academia"
+                      value="Academia Master"
                     />
                   </div>
 
                   <div class="campo-configuracao">
                     <label for="cnpj-academia">CNPJ</label>
-                    <input type="text" id="cnpj-academia" name="cnpj" />
+                    <input
+                      type="text"
+                      id="cnpj-academia"
+                      name="cnpj"
+                      placeholder="00.000.000/0001-00"
+                    />
                   </div>
 
                   <div class="campo-configuracao">
                     <label for="telefone-academia">Telefone / WhatsApp</label>
-                    <input type="tel" id="telefone-academia" name="telefone" />
+                    <input
+                      type="tel"
+                      id="telefone-academia"
+                      name="telefone"
+                      placeholder="(11) 99999-9999"
+                    />
                   </div>
 
                   <div class="campo-configuracao campo-largo">
-                    <label for="email-academia">E-Mail de contato</label>
-                    <input type="email" id="email-academia" name="email" />
+                    <label for="email-academia">E-mail de contato</label>
+                    <input
+                      type="email"
+                      id="email-academia"
+                      name="email"
+                      placeholder="contato@academiamaster.com.br"
+                    />
                   </div>
 
                   <div class="campo-configuracao">
                     <label for="horario-academia"
                       >Horário de funcionamento</label
                     >
-                    <input type="text" id="horario-academia" name="horario" />
+                    <input
+                      type="text"
+                      id="horario-academia"
+                      name="horario"
+                      value="Seg a Sex: 06h às 23h | Sáb: 08h às 16h"
+                    />
                   </div>
 
                   <div class="campo-configuracao">
                     <label for="endereco-academia">Endereço completo</label>
-                    <input type="text" id="endereco-academia" name="endereco" />
+                    <input
+                      type="text"
+                      id="endereco-academia"
+                      name="endereco"
+                      placeholder="Rua, número - Bairro"
+                    />
                   </div>
                 </div>
 
@@ -512,24 +588,26 @@
 
                 <div class="campos-regras">
                   <div class="campo-configuracao">
-                    <label for="dias-pendencia">
-                      Dias de tolerância antes de marcar como "Pendente"
-                    </label>
+                    <label for="dias-pendencia"
+                      >Tolerância para status "Pendente" (dias)</label
+                    >
                     <input
                       type="number"
                       id="dias-pendencia"
                       name="dias-pendencia"
+                      value="5"
                     />
                   </div>
 
                   <div class="campo-configuracao">
-                    <label for="dias-bloqueio">
-                      Dias para bloqueio automático ("Inativo")
-                    </label>
+                    <label for="dias-bloqueio"
+                      >Bloqueio automático "Inativo" (dias)</label
+                    >
                     <input
                       type="number"
                       id="dias-bloqueio"
                       name="dias-bloqueio"
+                      value="15"
                     />
                   </div>
                 </div>
@@ -538,9 +616,134 @@
                   <button type="reset" class="btn-cancelar-configuracao">
                     Cancelar
                   </button>
-
                   <button type="submit" class="btn-salvar-configuracao">
                     Salvar Alterações
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- ABA 2: PLANOS E VALORES -->
+            <div
+              class="conteudo-configuracao"
+              data-conteudo-aba="planos"
+              style="display: none"
+            >
+              <h3>Tabela de Planos e Mensalidades</h3>
+
+              <form id="form-planos-config">
+                <div class="campos-configuracao">
+                  <div class="campo-configuracao">
+                    <label for="valor-basic">Plano Basic (R$/mês)</label>
+                    <input type="text" id="valor-basic" value="90,00" />
+                  </div>
+                  <div class="campo-configuracao">
+                    <label for="desc-basic">Benefícios Basic</label>
+                    <input
+                      type="text"
+                      id="desc-basic"
+                      value="Musculação e cardio livre"
+                    />
+                  </div>
+
+                  <div class="campo-configuracao">
+                    <label for="valor-fit">Plano Fit (R$/mês)</label>
+                    <input type="text" id="valor-fit" value="119,90" />
+                  </div>
+                  <div class="campo-configuracao">
+                    <label for="desc-fit">Benefícios Fit</label>
+                    <input
+                      type="text"
+                      id="desc-fit"
+                      value="Musculação + aulas coletivas"
+                    />
+                  </div>
+
+                  <div class="campo-configuracao">
+                    <label for="valor-black">Plano Black (R$/mês)</label>
+                    <input type="text" id="valor-black" value="159,90" />
+                  </div>
+                  <div class="campo-configuracao">
+                    <label for="desc-black">Benefícios Black</label>
+                    <input
+                      type="text"
+                      id="desc-black"
+                      value="Acesso total + avaliação física"
+                    />
+                  </div>
+                </div>
+
+                <div class="botoes-configuracao">
+                  <button type="submit" class="btn-salvar-configuracao">
+                    Atualizar Planos
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- ABA 3: MEU PERFIL -->
+            <div
+              class="conteudo-configuracao"
+              data-conteudo-aba="perfil"
+              style="display: none"
+            >
+              <h3>Dados do Administrador</h3>
+
+              <form id="form-perfil-config">
+                <div class="campos-configuracao">
+                  <div class="campo-configuracao">
+                    <label for="admin-nome">Nome de exibição</label>
+                    <input type="text" id="admin-nome" value="Administrador" />
+                  </div>
+
+                  <div class="campo-configuracao">
+                    <label for="admin-cargo">Cargo</label>
+                    <input
+                      type="text"
+                      id="admin-cargo"
+                      value="Gestor Geral"
+                      readonly
+                    />
+                  </div>
+
+                  <div class="campo-configuracao campo-largo">
+                    <label for="admin-email">E-mail de acesso</label>
+                    <input
+                      type="email"
+                      id="admin-email"
+                      value="admin@academiamaster.com.br"
+                    />
+                  </div>
+
+                  <div class="campo-configuracao">
+                    <label for="admin-senha">Nova senha</label>
+                    <input
+                      type="password"
+                      id="admin-senha"
+                      placeholder="••••••••"
+                    />
+                  </div>
+
+                  <div class="campo-configuracao">
+                    <label for="admin-senha-conf">Confirmar nova senha</label>
+                    <input
+                      type="password"
+                      id="admin-senha-conf"
+                      placeholder="••••••••"
+                    />
+                  </div>
+                </div>
+
+                <div class="botoes-configuracao">
+                  <button
+                    type="button"
+                    id="btn-sair-sistema"
+                    class="btn-cancelar-configuracao"
+                  >
+                    Sair da Conta
+                  </button>
+                  <button type="submit" class="btn-salvar-configuracao">
+                    Salvar Perfil
                   </button>
                 </div>
               </form>
@@ -550,6 +753,10 @@
       </main>
     </div>
 
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons();
+    </script>
     <script src="../js/controller/protegerAdm.js"></script>
     <script src="../js/controller/adm.js"></script>
   </body>
