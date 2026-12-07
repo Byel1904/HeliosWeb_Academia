@@ -173,306 +173,394 @@
           <img src="../img/LogoMaster.png" alt="Logo  Master" />
         </a>
 
-        <form class="checkout-form" id="checkoutForm">
-          <h3>Qual seu endereço de cobrança?</h3>
+        <form class="checkout-form" id="checkoutForm" novalidate>
+  <h3>Qual seu endereço de cobrança?</h3>
 
-          <div class="address-fields">
-            <div class="field full">
-              <label for="cep">CEP</label>
-              <input type="text" id="cep" placeholder="Digite seu CEP" />
-            </div>
+  <div class="address-fields">
+    <div class="field full">
+      <label for="cep">CEP</label>
+      <input
+        type="text"
+        id="cep"
+        name="cep"
+        placeholder="00000-000"
+        maxlength="9"
+        inputmode="numeric"
+        pattern="^\d{5}-?\d{3}$"
+        autocomplete="postal-code"
+        required
+      />
+    </div>
 
-            <div class="field">
-              <label for="estado">Estado</label>
+    <div class="field">
+      <label for="estado">Estado (UF)</label>
+      <input
+        type="text"
+        id="estado"
+        name="estado"
+        list="lista-estados"
+        placeholder="Ex: SP ou São Paulo"
+        maxlength="30"
+        pattern="^[A-Za-zÀ-ÿ\s]{2,30}$"
+        autocomplete="address-level1"
+        required
+      />
+      <datalist id="lista-estados">
+        <option value="AC">Acre</option>
+        <option value="AL">Alagoas</option>
+        <option value="AP">Amapá</option>
+        <option value="AM">Amazonas</option>
+        <option value="BA">Bahia</option>
+        <option value="CE">Ceará</option>
+        <option value="DF">Distrito Federal</option>
+        <option value="ES">Espírito Santo</option>
+        <option value="GO">Goiás</option>
+        <option value="MA">Maranhão</option>
+        <option value="MT">Mato Grosso</option>
+        <option value="MS">Mato Grosso do Sul</option>
+        <option value="MG">Minas Gerais</option>
+        <option value="PA">Pará</option>
+        <option value="PB">Paraíba</option>
+        <option value="PR">Paraná</option>
+        <option value="PE">Pernambuco</option>
+        <option value="PI">Piauí</option>
+        <option value="RJ">Rio de Janeiro</option>
+        <option value="RN">Rio Grande do Norte</option>
+        <option value="RS">Rio Grande do Sul</option>
+        <option value="RO">Rondônia</option>
+        <option value="RR">Roraima</option>
+        <option value="SC">Santa Catarina</option>
+        <option value="SP">São Paulo</option>
+        <option value="SE">Sergipe</option>
+        <option value="TO">Tocantins</option>
+      </datalist>
+    </div>
+
+    <div class="field">
+      <label for="cidade">Cidade</label>
+      <input
+        type="text"
+        id="cidade"
+        name="cidade"
+        placeholder="Digite sua cidade"
+        minlength="2"
+        maxlength="60"
+        pattern="^[A-Za-zÀ-ÿ\s'.-]{2,60}$"
+        autocomplete="address-level2"
+        required
+      />
+    </div>
+
+    <div class="field full">
+      <label for="bairro">Bairro</label>
+      <input
+        type="text"
+        id="bairro"
+        name="bairro"
+        placeholder="Digite seu bairro"
+        minlength="2"
+        maxlength="60"
+        pattern="^[A-Za-zÀ-ÿ0-9\s'.-]{2,60}$"
+        required
+      />
+    </div>
+
+    <div class="field full">
+      <label for="rua">Rua</label>
+      <input
+        type="text"
+        id="rua"
+        name="rua"
+        placeholder="Digite seu endereço"
+        minlength="3"
+        maxlength="100"
+        autocomplete="street-address"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="numero">Número</label>
+      <input
+        type="text"
+        id="numero"
+        name="numero"
+        placeholder="Ex: 123 ou S/N"
+        maxlength="10"
+        pattern="^(?:[0-9]+[A-Za-z0-9\-\/]*|[Ss]\/[Nn])$"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="complemento">Complemento (opcional)</label>
+      <input
+        type="text"
+        id="complemento"
+        name="complemento"
+        placeholder="Apto, bloco, casa..."
+        maxlength="60"
+      />
+    </div>
+  </div>
+
+  <h3 class="payment-title">Qual sua forma de pagamento?</h3>
+
+  <p class="security">
+    <i class="fa-solid fa-shield-halved"></i>
+    Compra 100% segura
+  </p>
+
+  <div class="payment-options">
+    <!-- OPÇÃO 1: CARTÃO DE CRÉDITO -->
+    <label class="payment-option">
+      <span class="payment-content">
+        <span class="payment-header">
+          <span class="payment-info">
+            <strong>Cartão de Crédito</strong>
+            <span class="brands">
+              <span class="brand-item" title="Visa"><i class="fa-brands fa-cc-visa"></i></span>
+              <span class="brand-item" title="Mastercard"><i class="fa-brands fa-cc-mastercard"></i></span>
+              <span class="brand-item" title="American Express"><img src="../img/amex.svg" alt="Amex" /></span>
+              <span class="brand-item" title="Diners Club"><img src="../img/diners-club.svg" alt="Diners Club" /></span>
+              <span class="brand-item" title="Elo"><img src="../img/elo.svg" alt="Elo" /></span>
+            </span>
+          </span>
+          <input type="radio" name="payment" value="credito" required />
+        </span>
+
+        <div class="card-fields smart-fields">
+          <h4 class="fields-section-title full">Informações do Cartão</h4>
+
+          <div class="field">
+            <label for="nome-cartao-credito">Nome no cartão</label>
+            <input
+              type="text"
+              id="nome-cartao-credito"
+              placeholder="Nome como está no cartão"
+              minlength="3"
+              maxlength="60"
+              pattern="^[A-Za-zÀ-ÿ\s'.-]{3,60}$"
+              autocomplete="cc-name"
+            />
+          </div>
+
+          <div class="field">
+            <label for="numero-cartao-credito">Número do Cartão</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-credit-card input-icon-left"></i>
               <input
-                type="text"
-                id="estado"
-                placeholder="Selecione seu estado"
+                type="password"
+                id="numero-cartao-credito"
+                placeholder="1234 1234 1234 1234"
+                maxlength="23"
+                inputmode="numeric"
+                autocomplete="cc-number"
               />
-            </div>
-
-            <div class="field">
-              <label for="cidade">Cidade</label>
-              <input
-                type="text"
-                id="cidade"
-                placeholder="Selecione sua cidade"
-              />
-            </div>
-
-            <div class="field full">
-              <label for="bairro">Bairro</label>
-              <input type="text" id="bairro" placeholder="Digite seu bairro" />
-            </div>
-
-            <div class="field full">
-              <label for="rua">Rua</label>
-              <input type="text" id="rua" placeholder="Digite seu endereço" />
-            </div>
-
-            <div class="field">
-              <label for="numero">Número</label>
-              <input type="text" id="numero" placeholder="Digite seu número" />
-            </div>
-
-            <div class="field">
-              <label for="complemento">Complemento (opcional)</label>
-              <input
-                type="text"
-                id="complemento"
-                placeholder="Digite seu complemento"
-              />
+              <button
+                type="button"
+                class="toggle-card-eye"
+                aria-label="Mostrar ou ocultar número"
+              >
+                <i class="fa-regular fa-eye-slash"></i>
+              </button>
             </div>
           </div>
 
-          <h3 class="payment-title">Qual sua forma de pagamento?</h3>
-
-          <p class="security">
-            <i class="fa-solid fa-shield-halved"></i>
-            Compra 100% segura
-          </p>
-
-          <div class="payment-options">
-            <!-- OPÇÃO 1: CARTÃO DE CRÉDITO -->
-            <label class="payment-option">
-              <span class="payment-content">
-                <span class="payment-header">
-                  <span class="payment-info">
-                    <strong>Cartão de Crédito</strong>
-                    <span class="brands">
-                      <span class="brand-item" title="Visa"
-                        ><i class="fa-brands fa-cc-visa"></i
-                      ></span>
-                      <span class="brand-item" title="Mastercard"
-                        ><i class="fa-brands fa-cc-mastercard"></i
-                      ></span>
-                      <span class="brand-item" title="American Express"
-                        ><img src="../img/amex.svg" alt="Amex"
-                      /></span>
-                      <span class="brand-item" title="Diners Club"
-                        ><img src="../img/diners-club.svg" alt="Diners Club"
-                      /></span>
-                      <span class="brand-item" title="Elo"
-                        ><img src="../img/elo.svg" alt="Elo"
-                      /></span>
-                    </span>
-                  </span>
-                  <input type="radio" name="payment" value="credito" />
-                </span>
-
-                <div class="card-fields smart-fields">
-                  <h4 class="fields-section-title full">
-                    Informações do Cartão
-                  </h4>
-
-                  <div class="field">
-                    <label for="nome-cartao-credito">Nome no cartão</label>
-                    <input
-                      type="text"
-                      id="nome-cartao-credito"
-                      placeholder="Nome no cartão"
-                    />
-                  </div>
-
-                  <div class="field">
-                    <label for="numero-cartao-credito">Número do Cartão</label>
-                    <div class="input-icon-wrap">
-                      <i class="fa-solid fa-credit-card input-icon-left"></i>
-                      <input
-                        type="password"
-                        id="numero-cartao-credito"
-                        placeholder="1234 1234 1234 1234"
-                      />
-                      <button
-                        type="button"
-                        class="toggle-card-eye"
-                        aria-label="Mostrar ou ocultar número"
-                      >
-                        <i class="fa-regular fa-eye-slash"></i>
-                      </button>
-                    </div>
-                  </div>
-
-                  <div class="field">
-                    <label for="validade-credito">Validade</label>
-                    <input
-                      type="text"
-                      id="validade-credito"
-                      placeholder="MM / YY"
-                    />
-                  </div>
-
-                  <div class="field">
-                    <label for="cvv-credito">CVV</label>
-                    <input type="text" id="cvv-credito" placeholder="CVV" />
-                  </div>
-
-                  <h4 class="fields-section-title full">
-                    Informações de Cobrança
-                  </h4>
-
-                  <div class="field full">
-                    <label for="titular-credito"
-                      >Nome do titular do cartão</label
-                    >
-                    <input
-                      type="text"
-                      id="titular-credito"
-                      placeholder="Nome do titular do cartão"
-                    />
-                  </div>
-
-                  <div class="field">
-                    <label for="tipo-doc-credito"
-                      >Selecione o tipo de documento</label
-                    >
-                    <select id="tipo-doc-credito">
-                      <option value="cpf" selected>CPF</option>
-                      <option value="cnpj">CNPJ</option>
-                    </select>
-                  </div>
-
-                  <div class="field">
-                    <label for="doc-titular-credito"
-                      >Documento do titular do cartão</label
-                    >
-                    <input
-                      type="text"
-                      id="doc-titular-credito"
-                      placeholder="000.000.000-00"
-                    />
-                  </div>
-                </div>
-              </span>
-            </label>
-
-            <!-- OPÇÃO 2: CARTÃO DE DÉBITO -->
-            <label class="payment-option">
-              <span class="payment-content">
-                <span class="payment-header">
-                  <span class="payment-info">
-                    <strong>Cartão de Débito</strong>
-                    <span class="brands">
-                      <span class="brand-item" title="Itaú"
-                        ><img src="../img/itau.svg" alt="Itaú"
-                      /></span>
-                      <span class="brand-item" title="Banco do Brasil"
-                        ><img
-                          src="../img/banco_do_brasi.svg"
-                          alt="Banco do Brasil"
-                      /></span>
-                      <span class="brand-item" title="Inter"
-                        ><img src="../img/inter.svg" alt="Inter"
-                      /></span>
-                      <span class="brand-item" title="Bradesco"
-                        ><img src="../img/bradesco.svg" alt="Bradesco"
-                      /></span>
-                    </span>
-                  </span>
-                  <input type="radio" name="payment" value="debito" />
-                </span>
-
-                <div class="card-fields smart-fields">
-                  <h4 class="fields-section-title full">
-                    Informações do Cartão
-                  </h4>
-
-                  <div class="debit-top-row full">
-                    <div class="field">
-                      <label for="nome-cartao-debito">Nome no cartão</label>
-                      <input
-                        type="text"
-                        id="nome-cartao-debito"
-                        placeholder="Nome no cartão"
-                      />
-                    </div>
-
-                    <div class="field">
-                      <label for="banco-debito">Selecione o Banco</label>
-                      <select id="banco-debito">
-                        <option value="">Selecione o banco</option>
-                        <option value="itau">Itaú</option>
-                        <option value="bb">Banco do Brasil</option>
-                        <option value="inter">Inter</option>
-                        <option value="bradesco">Bradesco</option>
-                      </select>
-                    </div>
-
-                    <div class="field">
-                      <label for="numero-cartao-debito">Número do Cartão</label>
-                      <div class="input-icon-wrap">
-                        <i class="fa-solid fa-credit-card input-icon-left"></i>
-                        <input
-                          type="password"
-                          id="numero-cartao-debito"
-                          placeholder="1234 1234 1234 1234"
-                        />
-                        <button
-                          type="button"
-                          class="toggle-card-eye"
-                          aria-label="Mostrar ou ocultar número"
-                        >
-                          <i class="fa-regular fa-eye-slash"></i>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="field">
-                    <label for="validade-debito">Validade</label>
-                    <input
-                      type="text"
-                      id="validade-debito"
-                      placeholder="MM / YY"
-                    />
-                  </div>
-
-                  <div class="field">
-                    <label for="cvv-debito">CVV</label>
-                    <input type="text" id="cvv-debito" placeholder="CVV" />
-                  </div>
-
-                  <h4 class="fields-section-title full">
-                    Informações de Cobrança
-                  </h4>
-
-                  <div class="field full">
-                    <label for="titular-debito"
-                      >Nome do titular do cartão</label
-                    >
-                    <input
-                      type="text"
-                      id="titular-debito"
-                      placeholder="Nome do titular do cartão"
-                    />
-                  </div>
-
-                  <div class="field">
-                    <label for="tipo-doc-debito"
-                      >Selecione o tipo de documento</label
-                    >
-                    <select id="tipo-doc-debito">
-                      <option value="cpf" selected>CPF</option>
-                      <option value="cnpj">CNPJ</option>
-                    </select>
-                  </div>
-
-                  <div class="field">
-                    <label for="doc-titular-debito"
-                      >Documento do titular do cartão</label
-                    >
-                    <input
-                      type="text"
-                      id="doc-titular-debito"
-                      placeholder="000.000.000-00"
-                    />
-                  </div>
-                </div>
-              </span>
-            </label>
+          <div class="field">
+            <label for="validade-credito">Validade</label>
+            <input
+              type="text"
+              id="validade-credito"
+              placeholder="MM / AA"
+              maxlength="7"
+              inputmode="numeric"
+              pattern="^(0[1-9]|1[0-2])\s?\/\s?\d{2}$"
+              autocomplete="cc-exp"
+            />
           </div>
 
-          <button type="button" class="finish-payment">Finalizar compra</button>
+          <div class="field">
+            <label for="cvv-credito">CVV</label>
+            <input
+              type="text"
+              id="cvv-credito"
+              placeholder="CVV"
+              maxlength="4"
+              inputmode="numeric"
+              pattern="^\d{3,4}$"
+              autocomplete="cc-csc"
+            />
+          </div>
+
+          <h4 class="fields-section-title full">Informações de Cobrança</h4>
+
+          <div class="field full">
+            <label for="titular-credito">Nome do titular do cartão</label>
+            <input
+              type="text"
+              id="titular-credito"
+              placeholder="Nome completo do titular"
+              minlength="3"
+              maxlength="80"
+              pattern="^[A-Za-zÀ-ÿ\s'.-]{3,80}$"
+            />
+          </div>
+
+          <div class="field">
+            <label for="tipo-doc-credito">Selecione o tipo de documento</label>
+            <select id="tipo-doc-credito">
+              <option value="cpf" selected>CPF</option>
+              <option value="cnpj">CNPJ</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="doc-titular-credito">Documento do titular do cartão</label>
+            <input
+              type="text"
+              id="doc-titular-credito"
+              placeholder="000.000.000-00"
+              maxlength="18"
+              inputmode="numeric"
+            />
+          </div>
+        </div>
+      </span>
+    </label>
+
+    <!-- OPÇÃO 2: CARTÃO DE DÉBITO -->
+    <label class="payment-option">
+      <span class="payment-content">
+        <span class="payment-header">
+          <span class="payment-info">
+            <strong>Cartão de Débito</strong>
+            <span class="brands">
+              <span class="brand-item" title="Itaú"><img src="../img/itau.svg" alt="Itaú" /></span>
+              <span class="brand-item" title="Banco do Brasil"><img src="../img/banco_do_brasi.svg" alt="Banco do Brasil" /></span>
+              <span class="brand-item" title="Inter"><img src="../img/inter.svg" alt="Inter" /></span>
+              <span class="brand-item" title="Bradesco"><img src="../img/bradesco.svg" alt="Bradesco" /></span>
+            </span>
+          </span>
+          <input type="radio" name="payment" value="debito" />
+        </span>
+
+        <div class="card-fields smart-fields">
+          <h4 class="fields-section-title full">Informações do Cartão</h4>
+
+          <div class="debit-top-row full">
+            <div class="field">
+              <label for="nome-cartao-debito">Nome no cartão</label>
+              <input
+                type="text"
+                id="nome-cartao-debito"
+                placeholder="Nome como está no cartão"
+                minlength="3"
+                maxlength="60"
+                pattern="^[A-Za-zÀ-ÿ\s'.-]{3,60}$"
+                autocomplete="cc-name"
+              />
+            </div>
+
+            <div class="field">
+              <label for="banco-debito">Selecione o Banco</label>
+              <select id="banco-debito">
+                <option value="">Selecione o banco</option>
+                <option value="itau">Itaú</option>
+                <option value="bb">Banco do Brasil</option>
+                <option value="inter">Inter</option>
+                <option value="bradesco">Bradesco</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="numero-cartao-debito">Número do Cartão</label>
+              <div class="input-icon-wrap">
+                <i class="fa-solid fa-credit-card input-icon-left"></i>
+                <input
+                  type="password"
+                  id="numero-cartao-debito"
+                  placeholder="1234 1234 1234 1234"
+                  maxlength="23"
+                  inputmode="numeric"
+                  autocomplete="cc-number"
+                />
+                <button
+                  type="button"
+                  class="toggle-card-eye"
+                  aria-label="Mostrar ou ocultar número"
+                >
+                  <i class="fa-regular fa-eye-slash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="validade-debito">Validade</label>
+            <input
+              type="text"
+              id="validade-debito"
+              placeholder="MM / AA"
+              maxlength="7"
+              inputmode="numeric"
+              pattern="^(0[1-9]|1[0-2])\s?\/\s?\d{2}$"
+              autocomplete="cc-exp"
+            />
+          </div>
+
+          <div class="field">
+            <label for="cvv-debito">CVV</label>
+            <input
+              type="text"
+              id="cvv-debito"
+              placeholder="CVV"
+              maxlength="4"
+              inputmode="numeric"
+              pattern="^\d{3,4}$"
+              autocomplete="cc-csc"
+            />
+          </div>
+
+          <h4 class="fields-section-title full">Informações de Cobrança</h4>
+
+          <div class="field full">
+            <label for="titular-debito">Nome do titular do cartão</label>
+            <input
+              type="text"
+              id="titular-debito"
+              placeholder="Nome completo do titular"
+              minlength="3"
+              maxlength="80"
+              pattern="^[A-Za-zÀ-ÿ\s'.-]{3,80}$"
+            />
+          </div>
+
+          <div class="field">
+            <label for="tipo-doc-debito">Selecione o tipo de documento</label>
+            <select id="tipo-doc-debito">
+              <option value="cpf" selected>CPF</option>
+              <option value="cnpj">CNPJ</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="doc-titular-debito">Documento do titular do cartão</label>
+            <input
+              type="text"
+              id="doc-titular-debito"
+              placeholder="000.000.000-00"
+              maxlength="18"
+              inputmode="numeric"
+            />
+          </div>
+        </div>
+      </span>
+    </label>
+  </div>
+
+  <button type="submit" class="finish-payment">Finalizar compra</button>
+</form>
         </form>
       </div>
 
