@@ -6,7 +6,7 @@ export class AuthView {
     this.msgErroLogin = document.getElementById('msgErro');
 
     this.registerForm = document.getElementById('registerForm');
-    this.registerError = document.getElementById('registerError');
+    this.registerError = document.getElementById('msgRegErro');
   }
 
   obterDadosLogin() {
@@ -28,13 +28,14 @@ export class AuthView {
       nome: document.getElementById('regNome')?.value || '',
       email: document.getElementById('regEmail')?.value || '',
       senha: document.getElementById('regSenha')?.value || '',
-      senha2: document.getElementById('regSenha2')?.value || '',
+      senha2: document.getElementById('regConfirma')?.value || '',
     };
   }
 
   mostrarErroCadastro(mensagem) {
     if (this.registerError) {
       this.registerError.textContent = mensagem;
+      this.registerError.style.display = 'block';
     }
   }
 }
