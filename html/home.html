@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Master - Minha Rotina</title>
-    <link rel="icon" href="../img/LogoMaster.png" type="icon" />
+    <link rel="icon" href="../img/LogoMaster.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,177 +19,331 @@
   </head>
 
   <body>
-    <header class="topbar"></header>
+    <header class="topbar">
+      <p class="topbar-info">
+        <span class="welcome-text"
+          >Olá, <strong id="userName">Aluno</strong></span
+        >
+        <span class="plan-badge" id="userPlan">Plano Basic</span>
+      </p>
 
-    <aside class="sidebar">
-      <a href="index.html" class="logo">
+      <nav class="topbar-actions" aria-label="Ações da conta e status">
+        <p class="gym-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Academia Aberta • Movimento Moderado</span>
+        </p>
+        <a href="index.html" class="btn-logout" title="Sair da conta">
+          <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+          <span>Sair</span>
+        </a>
+      </nav>
+    </header>
+
+    <aside class="sidebar" aria-label="Menu lateral">
+      <a href="home.html" class="logo">
         <span>Master</span>
         <img src="../img/LogoMaster.png" alt="Logo Master" />
       </a>
 
-      <nav>
-        <button class="nav-item">
-          <i></i>
-          <span>Inicio</span>
-        </button>
-
-        <button class="nav-item active">
-          <i></i>
+      <nav aria-label="Navegação principal">
+        <button type="button" class="nav-item active" aria-current="page">
+          <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
           <span>Minha Rotina</span>
         </button>
+
+        <a href="planos.html" class="nav-item">
+          <i class="fa-solid fa-crown" aria-hidden="true"></i>
+          <span>Meu Plano</span>
+        </a>
       </nav>
+
+      <footer class="sidebar-footer">
+        <address class="unit-card">
+          <small>Unidade Atual</small>
+          <strong>Master Taboão</strong>
+          <span>Seg–Sex • 06h às 23h</span>
+        </address>
+      </footer>
     </aside>
 
     <main class="content">
-      <h1 class="page-title">
-        MINHA ROTINA<br />
-        DE <span>TREINO</span> <i class="fa-solid fa-dumbbell"></i>
-      </h1>
+      <header class="page-header">
+        <hgroup>
+          <h1 class="page-title">
+            MINHA ROTINA DE <span>TREINO</span>
+            <i class="fa-solid fa-dumbbell" aria-hidden="true"></i>
+          </h1>
+          <p class="page-subtitle">
+            Marque os exercícios concluídos durante o treino ou organize sua
+            ficha semanal.
+          </p>
+        </hgroup>
 
-      <nav class="day-tabs" id="dayTabs">
-        <button class="day-tab active" data-day="seg">SEG</button>
-        <button class="day-tab" data-day="ter">TER</button>
-        <button class="day-tab" data-day="qua">QUA</button>
-        <button class="day-tab" data-day="qui">QUI</button>
-        <button class="day-tab" data-day="sex">SEX</button>
-      </nav>
-
-      <section class="routine">
-        <div class="routine-header" id="dayTitle">Segunda-feira</div>
-
-        <div class="routine-body">
-          <div id="exerciseList"></div>
-
-          <button class="btn-outline" id="btnAdd">
-            + Adicionar Exercício.
+        <nav class="day-tabs" id="dayTabs" aria-label="Dias da semana">
+          <button type="button" class="day-tab active" data-day="seg">
+            SEG
           </button>
-        </div>
+          <button type="button" class="day-tab" data-day="ter">TER</button>
+          <button type="button" class="day-tab" data-day="qua">QUA</button>
+          <button type="button" class="day-tab" data-day="qui">QUI</button>
+          <button type="button" class="day-tab" data-day="sex">SEX</button>
+        </nav>
+      </header>
+
+      <!-- FAIXA DE KPIs SEMÂNTICA -->
+      <section class="stats-row" aria-label="Resumo do treino">
+        <article class="stat-card">
+          <span class="stat-ico" aria-hidden="true"
+            ><i class="fa-solid fa-fire"></i
+          ></span>
+          <dl>
+            <dt class="stat-label">Frequência Semanal</dt>
+            <dd class="stat-value" id="statFreq">0 / 5 dias</dd>
+          </dl>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-ico" aria-hidden="true"
+            ><i class="fa-solid fa-layer-group"></i
+          ></span>
+          <dl>
+            <dt class="stat-label">Volume do Dia</dt>
+            <dd class="stat-value" id="statSets">0 séries</dd>
+          </dl>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-ico" aria-hidden="true"
+            ><i class="fa-regular fa-clock"></i
+          ></span>
+          <dl>
+            <dt class="stat-label">Duração Estimada</dt>
+            <dd class="stat-value" id="statDuration">~45 min</dd>
+          </dl>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-ico" aria-hidden="true"
+            ><i class="fa-solid fa-bullseye"></i
+          ></span>
+          <dl>
+            <dt class="stat-label">Foco do Dia</dt>
+            <dd class="stat-value" id="statFocus">Superiores &amp; Core</dd>
+          </dl>
+        </article>
       </section>
 
-      <section class="shake-wrap">
-        <div class="shake-card" id="shakeCard">
-          <div class="shake-head">
-            <span class="ico"><i class="fa-solid fa-bottle-water"></i></span>
-            <div>
-              <h3>Day Shake</h3>
-              <p>Seu beneficio exclusivo</p>
-            </div>
-          </div>
+      <!-- GRID PRINCIPAL -->
+      <section
+        class="dashboard-grid"
+        aria-label="Ficha e ferramentas do treino"
+      >
+        <!-- FICHA DE TREINO -->
+        <article class="routine" aria-labelledby="dayTitle">
+          <header class="routine-header">
+            <h2 class="routine-title-group">
+              <span id="dayTitle">Segunda-feira</span>
+              <span class="routine-badge" id="exerciseCount">4 exercícios</span>
+            </h2>
+            <output class="progress-text" id="progressText"
+              >0% concluído</output
+            >
+          </header>
 
-          <button class="btn-outline full" id="btnShake">Gerar Codigo</button>
-        </div>
+          <progress
+            class="progress-track"
+            id="progressBar"
+            value="0"
+            max="100"
+            aria-label="Progresso do treino"
+          ></progress>
+
+          <section class="routine-body">
+            <ol class="exercise-list" id="exerciseList"></ol>
+
+            <footer class="routine-actions">
+              <button type="button" class="btn-outline btn-add-ex" id="btnAdd">
+                <i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar
+                Exercício
+              </button>
+
+              <button type="button" class="btn-finish" id="btnFinishWorkout">
+                <i class="fa-solid fa-check-double" aria-hidden="true"></i>
+                Concluir Treino do Dia
+              </button>
+            </footer>
+          </section>
+        </article>
+
+        <!-- WIDGETS LATERAIS -->
+        <aside class="side-widgets" aria-label="Benefícios e ferramentas">
+          <!-- CARD DAY SHAKE -->
+          <article class="shake-card" id="shakeCard">
+            <header class="shake-head">
+              <span class="ico" aria-hidden="true"
+                ><i class="fa-solid fa-bottle-water"></i
+              ></span>
+              <hgroup>
+                <h3>Day Shake</h3>
+                <p id="shakeDesc">Seu benefício exclusivo pós-treino</p>
+              </hgroup>
+            </header>
+
+            <button type="button" class="btn-primary-full" id="btnShake">
+              <i class="fa-solid fa-qrcode" aria-hidden="true"></i> Gerar Código
+            </button>
+          </article>
+
+          <!-- CARD CHECK-IN DA SEMANA -->
+          <article class="widget-card">
+            <header class="widget-head">
+              <h4>
+                <i class="fa-solid fa-calendar-check" aria-hidden="true"></i>
+                Check-in da Semana
+              </h4>
+              <output class="widget-tag" id="weekPercent">0%</output>
+            </header>
+
+            <ul class="week-tracker" id="weekTracker">
+              <li class="week-day" data-wday="seg">
+                <span>SEG</span
+                ><i class="fa-solid fa-check" aria-hidden="true"></i>
+              </li>
+              <li class="week-day" data-wday="ter">
+                <span>TER</span
+                ><i class="fa-solid fa-check" aria-hidden="true"></i>
+              </li>
+              <li class="week-day" data-wday="qua">
+                <span>QUA</span
+                ><i class="fa-solid fa-check" aria-hidden="true"></i>
+              </li>
+              <li class="week-day" data-wday="qui">
+                <span>QUI</span
+                ><i class="fa-solid fa-check" aria-hidden="true"></i>
+              </li>
+              <li class="week-day" data-wday="sex">
+                <span>SEX</span
+                ><i class="fa-solid fa-check" aria-hidden="true"></i>
+              </li>
+            </ul>
+
+            <p class="widget-note">
+              Clique em <strong>"Concluir Treino do Dia"</strong> para registrar
+              sua presença.
+            </p>
+          </article>
+
+          <!-- CRONÔMETRO DE DESCANSO -->
+          <article class="widget-card">
+            <header class="widget-head">
+              <h4>
+                <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
+                Descanso entre Séries
+              </h4>
+            </header>
+
+            <section class="rest-widget" aria-label="Temporizador de descanso">
+              <time class="rest-clock" id="restClock">01:00</time>
+              <menu class="rest-controls">
+                <li>
+                  <button type="button" class="btn-mini" data-sec="45">
+                    45s
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="btn-mini" data-sec="60">
+                    60s
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="btn-mini" data-sec="90">
+                    90s
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    class="btn-mini accent"
+                    id="btnRestToggle"
+                    aria-label="Iniciar ou pausar descanso"
+                  >
+                    <i class="fa-solid fa-play" aria-hidden="true"></i>
+                  </button>
+                </li>
+              </menu>
+            </section>
+          </article>
+        </aside>
       </section>
     </main>
 
-    <div class="overlay" id="modalPick">
-      <div class="modal">
-        <div class="modal-title" id="pickTitle">Adicionar exercício</div>
+    <!-- MODAL ADICIONAR EXERCÍCIO -->
+    <section
+      class="overlay"
+      id="modalPick"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pickTitle"
+    >
+      <article class="modal">
+        <h2 class="modal-title" id="pickTitle">Adicionar exercício</h2>
+        <form id="quickAddForm" class="custom-form">
+          <fieldset class="field">
+            <label for="newExName">Nome do exercício</label>
+            <input
+              type="text"
+              id="newExName"
+              placeholder="Ex.: Supino Inclinado"
+              required
+            />
 
-        <div class="seg">
-          <button class="active" data-tab="lib">Exercícios</button>
-          <button data-tab="custom">Personalizado</button>
-        </div>
+            <label for="newExDetail">Séries e Repetições</label>
+            <input
+              type="text"
+              id="newExDetail"
+              placeholder="Ex.: 4 séries • 12 repetições"
+              required
+            />
+          </fieldset>
 
-        <div id="pickBody"></div>
-      </div>
-    </div>
-    <div class="overlay" id="modalConfig">
-      <div class="modal">
-        <div class="modal-title">
-          <button class="back" id="cfgBack">←</button>
-          Configurar Exercício
-        </div>
+          <footer class="modal-actions">
+            <button type="button" class="btn-outline" id="closePick">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-save">Adicionar</button>
+          </footer>
+        </form>
+      </article>
+    </section>
 
-        <div class="ex-head">
-          <div class="ico"><i class="fa-solid fa-dumbbell"></i></div>
-          <strong id="cfgName">Exercício</strong>
-        </div>
+    <!-- MODAL DAY SHAKE -->
+    <section
+      class="overlay"
+      id="modalShake"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="shakeModalTitle"
+    >
+      <article class="modal shake">
+        <header class="qr-row">
+          <figure>
+            <canvas id="qrCanvas" width="116" height="116"></canvas>
+          </figure>
 
-        <div class="field">
-          <label>Séries</label>
-          <div
-            class="stepper"
-            data-key="series"
-            data-min="1"
-            data-max="10"
-            data-step="1"
-          >
-            <button class="minus">−</button>
-            <span class="val">3</span>
-            <button class="plus">+</button>
-          </div>
+          <section class="qr-info">
+            <h4 id="shakeModalTitle">Código Ativo!</h4>
+            <p>Apresente no caixa da academia.</p>
 
-          <label>Repetições</label>
-          <div
-            class="stepper"
-            data-key="reps"
-            data-min="1"
-            data-max="100"
-            data-step="1"
-          >
-            <button class="minus">−</button>
-            <span class="val">12</span>
-            <button class="plus">+</button>
-          </div>
-
-          <label>Carga (opcional)</label>
-          <div
-            class="stepper"
-            data-key="load"
-            data-min="0"
-            data-max="500"
-            data-step="2.5"
-          >
-            <button class="minus">−</button>
-            <span class="val">0<small>kg</small></span>
-            <button class="plus">+</button>
-          </div>
-
-          <label>Observações (opcional)</label>
-          <textarea
-            id="cfgNotes"
-            placeholder="Ex.: foco na contração, descanso de 1 min..."
-          ></textarea>
-        </div>
-
-        <div class="rest">
-          <div class="rest-title">⏱ Descanso entre as séries</div>
-          <div
-            class="stepper"
-            data-key="rest"
-            data-min="0"
-            data-max="600"
-            data-step="15"
-          >
-            <button class="minus">−</button>
-            <div class="mid">
-              <b class="val">60</b>
-              <small>segundos</small>
-            </div>
-            <button class="plus">+</button>
-          </div>
-        </div>
-
-        <button class="btn-save" id="cfgSave">Salvar</button>
-      </div>
-    </div>
-    <div class="overlay" id="modalShake">
-      <div class="modal shake">
-        <div class="qr-row">
-          <canvas id="qrCanvas" width="110" height="110"></canvas>
-
-          <div class="qr-info">
-            <h4>Código Ativo!</h4>
-            <p>Use no caixa da academia.</p>
-
-            <div class="timer-box" id="activeTimer">30:00</div>
+            <time class="timer-box" id="activeTimer">30:00</time>
             <small>Expira em 30 minutos</small>
-          </div>
-        </div>
+          </section>
+        </header>
 
-        <button class="btn-outline" id="shakeClose">Fechar</button>
-      </div>
-    </div>
+        <button type="button" class="btn-outline full" id="shakeClose">
+          Fechar
+        </button>
+      </article>
+    </section>
 
     <script type="module" src="../js/controllers/HomeController.js"></script>
   </body>
